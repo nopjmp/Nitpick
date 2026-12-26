@@ -21,6 +21,9 @@ public sealed record ExportPlan(
     /// <summary>The size that is encoded. Larger than the picture if the encoder needs black bars around it.</summary>
     public (int Width, int Height) Frame { get; init; } = (Width, Height);
 
+    /// <summary>Whether players that show the whole frame show black bars.</summary>
+    public bool HasBars => Frame != (Width, Height);
+
     /// <summary>
     /// Where the picture lies in the frame: in the middle, but at even positions, because every 2 by 2 pixels share one
     /// color.

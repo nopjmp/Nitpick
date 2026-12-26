@@ -23,6 +23,16 @@ public sealed class Av1StepMemoryTests
     }
 
     [Test]
+    public void Last_BeforeTheFirstAnswer_IsNullWithoutAsking()
+    {
+        var memory = new Av1StepMemory(() => Real);
+
+        Assert.That(memory.Last, Is.Null);
+        memory.Confirm();
+        Assert.That(memory.Last, Is.EqualTo(Real));
+    }
+
+    [Test]
     public void Confirm_CertainAnswer_IsKept()
     {
         var answers = new Queue<Av1Step>([Real]);

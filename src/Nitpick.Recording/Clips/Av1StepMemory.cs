@@ -6,6 +6,9 @@ internal sealed class Av1StepMemory(Func<Av1Step> find)
     private readonly Lock _lock = new();
     private volatile Av1Step? _last;
 
+    /// <summary>The last answer, or null before the first one. Never waits.</summary>
+    internal Av1Step? Last => _last;
+
     /// <summary>The last answer, even if it is not certain. Only the first call has to find it.</summary>
     internal Av1Step Get() => _last ?? Find(again: false);
 

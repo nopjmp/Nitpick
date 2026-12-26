@@ -118,7 +118,7 @@ public static class ClipExporter
         ClipInfo info = reader.Info;
         var video = new VideoSettings(plan.Codec, plan.Frame.Width, plan.Frame.Height, plan.FramesPerSecond, plan.Hdr, plan.VideoBitsPerSecond)
         {
-            Picture = plan.Frame == (plan.Width, plan.Height) ? null : plan.Picture,
+            Picture = plan.HasBars ? plan.Picture : null,
         };
         using ClipSoundReader? sound = plan.AudioBitsPerSecond > 0 ? new ClipSoundReader(source) : null;
         cancellation.ThrowIfCancellationRequested();

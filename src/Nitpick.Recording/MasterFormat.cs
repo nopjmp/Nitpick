@@ -43,7 +43,8 @@ internal static class MasterFormat
         // An HEVC file that needs the extension is still better than no recording.
         return FitsH264(width, height, framesPerSecond) && IsUsable(VideoCodec.H264) ? VideoCodec.H264 : VideoCodec.Hevc;
 
-        bool IsUsable(VideoCodec codec) => canEncode(codec) && canDecode(codec);
+        // Asking the encoder can take a noticeable time, so a format that cannot be opened again is ruled out first.
+        bool IsUsable(VideoCodec codec) => canDecode(codec) && canEncode(codec);
     }
 
     private static bool FitsH264(int width, int height, int framesPerSecond)

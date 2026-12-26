@@ -30,6 +30,23 @@ public sealed class MasterFormatTests
     public void Choose_OnlyH264CanBeOpened_KeepsItsLimits(int width, int height, int framesPerSecond, VideoCodec expected) => Assert.That(
         MasterFormat.Choose(width, height, framesPerSecond, _ => true, codec => codec == VideoCodec.H264), Is.EqualTo(expected));
 
+    [Test]
+    public void Choose_FormatThatCannotBeOpened_DoesNotAskTheEncoder()
+    {
+        List<VideoCodec> asked = [];
+
+        MasterFormat.Choose(
+            1656, 1388, 60,
+            codec =>
+            {
+                asked.Add(codec);
+                return true;
+            },
+            codec => codec == VideoCodec.H264);
+
+        Assert.That(asked, Is.EqualTo(new[] { VideoCodec.H264 }));
+    }
+
     [TestCase(true, true, true, false)]
     [TestCase(true, false, true, true)]
     [TestCase(false, true, true, true)]

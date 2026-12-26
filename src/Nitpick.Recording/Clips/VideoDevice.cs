@@ -28,10 +28,21 @@ public static class VideoDevice
     }
 
     /// <summary>
+    /// Like <see cref="FindAv1Frame"/>, but never waits for the graphics card. Leaves out the black bars until
+    /// <see cref="PrepareAsync"/> is done.
+    /// </summary>
+    public static (int Width, int Height)? FindKnownAv1Frame(int width, int height)
+    {
+        if (!CanEncode(VideoCodec.Av1))
+            return null;
+        return IsOnAv1Grid(width, height) || Av1Step.Last is not { } step ? (width, height) : step.FrameFor(width, height);
+    }
+
+    /// <summary>
     /// Finds out in the background what the graphics card can encode, so the first <see cref="FindAv1Frame"/> does not
     /// take a noticeable time. Asks again if the last answer was not certain.
     /// </summary>
-    public static void Prepare() => Task.Run(ConfirmAv1Sizes);
+    public static Task PrepareAsync() => Task.Run(ConfirmAv1Sizes);
 
     public static ID3D11Device Create()
     {
@@ -46,7 +57,7 @@ public static class VideoDevice
         return device;
     }
 
-    /// <summary>What <see cref="Prepare"/> does, on this thread.</summary>
+    /// <summary>What <see cref="PrepareAsync"/> does, on this thread.</summary>
     internal static void ConfirmAv1Sizes()
     {
         if (CanEncode(VideoCodec.Av1))
